@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
   <title>Liga Profesional Argentina 2027</title>
 
   <!-- Google Fonts: Plus Jakarta Sans (respaldo de Netflix Sans) + Material Symbols Rounded -->
@@ -1153,7 +1155,73 @@
         padding: 12px 16px;
       }
     }
-  </style>
+  .badge:has(#estado-escudos),.footer-item:has(#ruta-escudos-info){display:none}
+.col-pos,.col-club{position:sticky;z-index:1;background:var(--md-surface)}.col-pos{left:0;width:44px;min-width:44px}.col-club{left:44px}
+.extra{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem}
+tr.fav td{background:var(--md-primary-container);color:var(--md-on-primary-container)}
+.tag{font-size:.68rem;font-weight:700;margin-left:6px}.lib{color:var(--md-ok)}.sud{color:var(--md-primary)}.des{color:var(--md-danger)}
+.club-nombre,.tie-club-name{cursor:pointer}dialog{max-width:420px;width:92%;border:0;border-radius:24px;background:var(--md-surface);color:var(--md-text)}
+.gana{outline:2px solid var(--md-ok)}
+
+:root{--md-bg:#fff;--md-surface:#fff;--md-primary:#0b57d0;--md-text:#1f1f1f;--md-outline-soft:#e8eaed}
+[data-theme="dark"]{--md-bg:#131314;--md-surface:#131314;--md-text:#e3e3e3;--md-outline-soft:#2d2f31}
+body,button{font-family:"Google Sans",system-ui,Roboto,Arial,sans-serif}
+.app{max-width:760px}
+.portada,.segmented[role="tablist"],#contenedor-buscador,#aviso-estado,.brand-eyebrow,#btn-actualizar,#vista-partidos,#vista-playoffs,.card-header,#leyenda-tabla,.footer,#cuerpo-tabla .tag:not(.lib):not(.sud):not(.des),.extra{display:none!important}
+h1{font-size:1.35rem;font-weight:500}
+.card{border:0;box-shadow:none;border-radius:0}
+#grupo-torneo{width:100%;display:flex;background:none;border:0;border-bottom:1px solid var(--md-outline-soft);border-radius:0;padding:0}
+.sub-btn,.sub-btn[aria-pressed="true"]{flex:1;background:none;box-shadow:none;border-radius:0;padding:12px;border-bottom:3px solid transparent}
+.sub-btn[aria-pressed="true"]{color:var(--md-primary);border-bottom-color:var(--md-primary)}
+.club-nombre{cursor:auto}
+.copa{width:22px;height:22px;padding:3px;border-radius:50%;background:#0b2545;margin-left:6px;vertical-align:middle;flex:none}
+.copas{display:flex;gap:18px;justify-content:center;padding:12px;font-size:.85rem}
+.copas span{display:flex;align-items:center;gap:6px}
+@media(max-width:640px){table{min-width:0;width:100%}th:nth-child(4),th:nth-child(5),th:nth-child(6),th:nth-child(7),th:nth-child(8),td:nth-child(4),td:nth-child(5),td:nth-child(6),td:nth-child(7),td:nth-child(8){display:none}.col-pos,.col-club{position:static}}
+.pos-pill,.pos-pill.ok,.pos-pill.primary,.pos-pill.danger{background:none;color:var(--md-text)}
+#cuerpo-tabla tr td{background:var(--md-surface)}
+#cuerpo-tabla tr[data-d] .col-pos{box-shadow:inset 5px 0 var(--c)}
+[data-d="campeon"],.p-campeon{--c:#188038}[data-d="lib"],.p-lib{--c:#f9ab00}[data-d="sud"],.p-sud{--c:#1a73e8}[data-d="des"],.p-des{--c:#d93025}
+.copas{flex-wrap:wrap}.copas span::before{content:"";width:18px;height:6px;border-radius:3px;background:var(--c)}
+.copas{gap:8px 14px;padding:10px 4px}
+@media(max-width:640px){.app{padding-left:8px;padding-right:8px}#vista-posiciones table{min-width:0!important;width:100%}#vista-posiciones th,#vista-posiciones td{padding:10px 4px}#vista-posiciones .col-club{white-space:normal;min-width:0}.club-cell{gap:8px;min-width:0}}
+.copa,.copas .copa{background:none;padding:0;border-radius:0;width:22px;height:22px;object-fit:contain;filter:brightness(0)}
+[data-theme="dark"] .copa{filter:none}
+.cupos{margin:0 8px 12px;text-align:center;font-size:.8rem;opacity:.75}
+#grupo-torneo{position:sticky;top:0;z-index:5;background:var(--md-bg)}
+#vista-posiciones .card{overflow:visible}
+#cuerpo-tabla td{padding-top:8px;padding-bottom:8px;font-variant-numeric:tabular-nums}
+#cuerpo-tabla .escudo-wrap{width:28px;height:28px}
+:root{--md-bg:#f0f4f9;--md-surface:#fff}
+[data-theme="dark"]{--md-bg:#131314;--md-surface:#1e1f20}
+h1{font-size:1.25rem}
+.sub-head{margin:2px 0 0;font-size:.8rem;color:var(--md-text-muted)}
+#grupo-torneo{gap:8px;border:0;padding:8px 0}
+#grupo-torneo .sub-btn{border:1px solid var(--md-outline);border-radius:999px;padding:9px;background:var(--md-surface)}
+#grupo-torneo .sub-btn[aria-pressed="true"]{background:var(--md-primary-container);border-color:transparent;color:var(--md-text)}
+#vista-posiciones .card{background:var(--md-surface);border-radius:24px;padding:4px 6px 8px}
+#cuerpo-tabla tr[data-d] .col-pos{box-shadow:none;position:relative}
+#cuerpo-tabla tr[data-d] .col-pos::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;border-radius:4px;background:var(--c)}
+#cuerpo-tabla tr:last-child td{border-bottom:0}
+th{text-transform:none;font-weight:500}
+#cuerpo-tabla .col-pts{font-size:1rem}
+thead .col-pts{font-size:inherit}
+.copas{justify-content:flex-start;gap:6px;padding:10px 4px}
+.copas span{padding:4px 10px;border:1px solid var(--md-outline-soft);border-radius:999px;font-size:.78rem}
+.copas span::before{width:8px;height:8px;border-radius:50%}
+.copas .copa{width:16px;height:16px}
+.campeones{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 4px 8px}
+.campeones div{background:var(--md-bg);border-radius:14px;padding:8px 10px;font-size:.72rem;color:var(--md-text-muted)}
+.campeones b{display:block;font-size:.85rem;font-weight:500;color:var(--md-text)}
+.cupos,.campeones{display:none!important}
+.copas span.material-symbols-rounded{border:0;padding:0;font-size:16px;color:var(--c)}
+.copas span.material-symbols-rounded::before{content:none}
+.club-info{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.pildoras{display:flex;flex-wrap:wrap;gap:4px}
+.pildora{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:500;line-height:1.5;white-space:nowrap;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.pildora .copa,.pildora.copa-p img{width:13px;height:13px;margin:0}
+.pildora .material-symbols-rounded{font-size:14px;color:var(--c);font-variation-settings:"FILL" 1}
+</style>
 </head>
 <body>
   <main class="app">
@@ -1408,7 +1476,7 @@
     const EXTENSION_ESCUDOS = ".png";
 
     const API_STANDINGS = "https://site.api.espn.com/apis/v2/sports/soccer/arg.1/standings";
-    const API_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard";
+    let API_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard";
     const TEMPORADA_OBJETIVO = 2027;
     const CACHE_KEY = "tablas-afa-2027-cache-v1";
     const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
@@ -1618,7 +1686,7 @@
     function recolectarGruposStandings(nodo, contexto, salida) {
       if (!nodo || typeof nodo !== "object") return;
       const nombreLocal = [contexto, nodo.name, nodo.abbreviation].filter(Boolean).join(" ").trim();
-      const year = nodo.season?.year ?? null;
+      const year = nodo.standings?.season ?? nodo.season?.year ?? null;
 
       if (Array.isArray(nodo.standings?.entries) && nodo.standings.entries.length > 0) {
         salida.push({
@@ -1702,7 +1770,7 @@
       const tieneCl = Object.keys(resultado.clausura).length > 0;
       const tieneOtros = Object.keys(resultado.otros).length > 0;
       if (!tieneAp && !tieneCl && tieneOtros) {
-        resultado.apertura = { ...resultado.otros };
+        resultado[new Date() >= new Date("2027-07-01") ? "clausura" : "apertura"] = { ...resultado.otros };
       }
 
       return resultado;
@@ -1970,6 +2038,13 @@
       );
     }
 
+    // Empate total (ej.: todos en 0): sorteo, fijo mientras la página esté abierta
+    const SORTEO = new Map();
+    function sorteo(id) {
+      if (!SORTEO.has(id)) SORTEO.set(id, Math.random());
+      return SORTEO.get(id);
+    }
+
     function obtenerFilasTorneo(torneo) {
       const fuente = estado.mostrarTemporadaPrevia ? estado.standingsPrevio : estado.standings2027;
       const esPreviewPrevia = estado.mostrarTemporadaPrevia && tieneDatosTemporadaPrevia();
@@ -1998,7 +2073,7 @@
           if (b.pts !== a.pts) return b.pts - a.pts;
           if (b.dg !== a.dg) return b.dg - a.dg;
           if (b.gf !== a.gf) return b.gf - a.gf;
-          return a.equipo.nombre.localeCompare(b.equipo.nombre, "es");
+          return sorteo(a.equipo.id) - sorteo(b.equipo.id);
         });
 
         return filas.map((f, i) => ({ ...f, pos: i + 1 }));
@@ -2029,7 +2104,7 @@
         if (b.pts !== a.pts) return b.pts - a.pts;
         if (b.dg !== a.dg) return b.dg - a.dg;
         if (b.gf !== a.gf) return b.gf - a.gf;
-        return a.equipo.nombre.localeCompare(b.equipo.nombre, "es");
+        return sorteo(a.equipo.id) - sorteo(b.equipo.id);
       });
 
       return filas.map((f, i) => ({ ...f, pos: i + 1 }));
@@ -2081,6 +2156,7 @@
         elAviso.className = "notice error";
         elAvisoIcono.textContent = "cloud_off";
         elAvisoTexto.textContent = "No se pudo conectar con ESPN en este momento. Se muestra la tabla base de 30 equipos en 0 puntos.";
+        if (estado.ultimaActualizacion) elAvisoTexto.textContent = "No se pudo conectar con ESPN. Se muestran los últimos datos guardados.";
         elBtnPreview.hidden = true;
         return;
       }
@@ -2160,7 +2236,7 @@
             if (fila.pos === 1 && totalPj > 0) {
               tr.classList.add("fila-campeon");
               pillClass += " primary";
-            } else if (fila.pos === filas.length) {
+            } else if (fila.pos === filas.length && totalPj > 0) {
               tr.classList.add("fila-descenso");
               pillClass += " danger";
             }
@@ -2590,6 +2666,235 @@
         // Ignora bloqueo de almacenamiento
       }
     });
+
+    // ===== Copas, descensos y extras =====
+    // Completar con el id del campeón cuando se sepa, ej.: "river-plate"
+    const CAMPEONES = { apertura: null, clausura: null, copaArgentina: null };
+    // Puntos y partidos de 2025 + 2026 (sin ascendidos): "boca-juniors": [puntos, partidos]
+    const PREVIOS = {};
+    const ASCENDIDOS = ["godoy-cruz", "deportivo-madryn"]; // ids que arrancan de cero en 2027
+
+    function destinos() {
+      const anual = obtenerFilasTorneo("anual"), d = {};
+      
+      // Libertadores: 3 campeones + los 3 mejores de la anual que no hayan sido campeones
+      const campeones = Object.values(CAMPEONES).filter(Boolean);
+      const lib = new Set(campeones);
+      anual.filter((f) => !campeones.includes(f.equipo.id)).slice(0, 3).forEach((f) => lib.add(f.equipo.id));
+      lib.add(anual[0].equipo.id);
+      lib.forEach((id) => (d[id] = ["lib", "Libertadores"]));
+      anual.filter((f) => !lib.has(f.equipo.id)).slice(0, 6).forEach((f) => (d[f.equipo.id] = ["sud", "Sudamericana"]));
+      d[anual.at(-1).equipo.id] = ["des", "Desciende"];
+      return d;
+    }
+
+    function crear(tag, texto, clase) {
+      const n = document.createElement(tag);
+      n.textContent = texto || "";
+      if (clase) n.className = clase;
+      return n;
+    }
+    const tarjeta = document.querySelector("#vista-posiciones .card");
+    const cajaProm = crear("div", "", "extra");
+    tarjeta.appendChild(cajaProm);
+
+    let favorito = null;
+    try { favorito = localStorage.getItem("liga-favorito"); } catch {}
+    const porNombre = (t) => EQUIPOS.find((e) => e.nombre === t);
+
+    const renderBase = renderizarTodo;
+    renderizarTodo = function () {
+      renderBase();
+      const d = estado.torneo === "anual" ? destinos() : {};
+      document.querySelectorAll("#cuerpo-tabla tr").forEach((tr) => {
+        const n = tr.querySelector(".club-nombre"), eq = porNombre(n.textContent);
+        if (!eq) return;
+        tr.classList.toggle("fav", eq.id === favorito);
+        if (d[eq.id]) n.after(crear("span", d[eq.id][1], "tag " + d[eq.id][0]));
+      });
+      cajaProm.hidden = estado.torneo !== "anual";
+      cajaProm.textContent = "";
+      if (estado.seccion === "playoffs") simulador();
+      if (cajaProm.hidden) return;
+      cajaProm.append(crear("strong", "Promedios: "));
+      const conDatos = EQUIPOS.every((e) => PREVIOS[e.id] || ASCENDIDOS.includes(e.id));
+      if (!conDatos) return cajaProm.append("faltan cargar los puntos de 2025 y 2026.");
+      const prom = obtenerFilasTorneo("anual").map((f) => {
+        const [p, j] = PREVIOS[f.equipo.id] || [0, 0];
+        return { n: f.equipo.nombre, v: j + f.pj ? (p + f.pts) / (j + f.pj) : null };
+      }).filter((x) => x.v !== null).sort((a, b) => a.v - b.v);
+      cajaProm.append(prom.slice(0, 5).map((x) => `${x.n} ${x.v.toFixed(3)}`).join(" | "));
+    };
+
+    // Simulador: tocá un equipo para hacerlo avanzar
+    function simulador() {
+      const cuadro = document.getElementById("cuadro-playoffs");
+      const sim = crear("div", "", "extra");
+      cuadro.appendChild(sim);
+      let ronda = [...cuadro.querySelectorAll(".tie-club-name")].map((n) => n.textContent);
+      const titulos = ["Octavos", "Cuartos", "Semifinales", "Final", "Campeón"];
+      const jugar = (i) => {
+        const fila = crear("div", "", "extra");
+        fila.append(crear("strong", titulos[i] + ": "));
+        sim.appendChild(fila);
+        const ganan = [];
+        ronda.forEach((nombre, k) => {
+          const b = crear("button", nombre, "btn-pill");
+          fila.appendChild(b);
+          if (ronda.length === 1) return;
+          b.onclick = () => {
+            while (fila.nextSibling) fila.nextSibling.remove();
+            const par = k >> 1;
+            fila.querySelectorAll("button").forEach((o, x) => { if (x >> 1 === par) o.classList.toggle("gana", x === k); });
+            ganan[par] = nombre;
+            if (ganan.filter(Boolean).length === ronda.length / 2) {
+              const previa = ronda; ronda = [...ganan]; jugar(i + 1); ronda = previa;
+            }
+          };
+        });
+      };
+      jugar(0);
+    }
+
+    // Fixture por semana
+    const nav = crear("div", "", "extra");
+    document.getElementById("lista-partidos").before(nav);
+    let semana = 0;
+    const ymd = (d) => d.toISOString().slice(0, 10).replaceAll("-", "");
+    [["← Semana anterior", -1], ["Semana siguiente →", 1]].forEach(([t, paso]) => {
+      const b = crear("button", t, "btn-pill");
+      b.onclick = () => {
+        if (estado.cargando) return;
+        semana += paso;
+        const base = Math.max(Date.now(), Date.parse("2027-01-22T12:00:00Z")) + semana * 6048e5;
+        API_SCOREBOARD = API_SCOREBOARD.split("?")[0] + `?dates=${ymd(new Date(base))}-${ymd(new Date(base + 5184e5))}`;
+        sincronizarEspn(true);
+      };
+      nav.appendChild(b);
+    });
+
+    // Ficha del club y favorito
+    const ficha = document.body.appendChild(document.createElement("dialog"));
+    async function abrirFicha(eq) {
+      const fav = crear("button", eq.id === favorito ? "★ Es mi equipo" : "☆ Marcar como mi equipo", "btn-pill");
+      fav.onclick = () => {
+        favorito = eq.id === favorito ? null : eq.id;
+        try { localStorage.setItem("liga-favorito", favorito || ""); } catch {}
+        ficha.close(); renderizarTodo();
+      };
+      const lista = crear("div", "Cargando partidos...");
+      const cerrar = crear("button", "Cerrar", "btn-pill");
+      cerrar.onclick = () => ficha.close();
+      ficha.replaceChildren(crear("h2", eq.nombre), fav, lista, cerrar);
+      ficha.showModal();
+      try {
+        const data = await fetchJsonConTimeout(API_SCOREBOARD.split("?")[0] + "?dates=20270101-20271231&limit=600");
+        const ms = parsearScoreboardEspn(data).filter((m) => m.local.id === eq.id || m.visitante.id === eq.id);
+        const ver = [...ms.filter((m) => m.tipoEstado === "post").slice(-3), ...ms.filter((m) => m.tipoEstado !== "post").slice(0, 3)];
+        lista.textContent = ver.length ? "" : "Todavía no hay partidos publicados.";
+        ver.forEach((m) => lista.append(crear("p", `${formatearFechaArgentina(m.fechaISO)}: ${m.local.nombre} ${m.golesLocal} - ${m.golesVisitante} ${m.visitante.nombre}`)));
+      } catch { lista.textContent = "No se pudieron cargar los partidos. Probá de nuevo."; }
+    }
+    document.addEventListener("click", (e) => {
+      const n = e.target.closest(".club-nombre");
+      if (n && porNombre(n.textContent)) abrirFicha(porNombre(n.textContent));
+    });
+
+    setInterval(() => { if (!document.hidden) sincronizarEspn(true); }, 60000);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+    // ===== Marcador de portada =====
+    const portada = crear("section", "", "portada");
+    document.querySelector(".controls").before(portada);
+    const renderPrevio = renderizarTodo;
+    renderizarTodo = function () {
+      renderPrevio();
+      const dias = Math.ceil((Date.parse("2027-01-24T00:00:00-03:00") - Date.now()) / 864e5);
+      const reloj = crear("div");
+      reloj.append(crear("span", dias > 0 ? "Arranca el Apertura" : "Temporada 2027"),
+        crear("b", dias > 1 ? `Faltan ${dias} días` : dias === 1 ? "Falta 1 día" : "En juego"),
+        crear("span", "Fin de semana del 24 de enero"));
+      const mio = crear("div"), eq = EQUIPOS_POR_ID.get(favorito);
+      if (eq) {
+        const f = obtenerFilasTorneo("anual").find((x) => x.equipo.id === eq.id);
+        const c = CLASICOS_2027.find((x) => x.local === eq.id || x.visitante === eq.id);
+        mio.append(crearNodoEscudo(eq), crear("b", eq.nombre, "club-nombre"),
+          crear("span", f && f.pj ? `${f.pos}.° en la anual con ${f.pts} puntos` : c ? `Clásico en la fecha ${c.fecha}` : ""));
+      } else {
+        mio.append(crear("span", "Tu equipo"), crear("b", "Elegilo"), crear("span", "Tocá un club en la tabla y marcalo."));
+      }
+      portada.replaceChildren(reloj, mio);
+    };
+
+    // ===== Solo tablas + logos de copas =====
+    const LOGOS = { lib: "data:image/png;base64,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", sud: "data:image/png;base64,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" };
+    const logo = (k, t) => { const i = crear("img", "", "copa"); i.src = LOGOS[k]; i.alt = t; i.title = t; return i; };
+    const clave = crear("div", "", "copas");
+    [["campeon", "Campeón"], ["lib", "Libertadores"], ["sud", "Sudamericana"], ["des", "Descenso"]].forEach(([k, t]) => {
+      const x = crear("span", "", "p-" + k);
+      if (LOGOS[k]) x.append(logo(k, t));
+      x.append(t);
+      clave.append(x);
+    });
+    document.querySelector("#vista-posiciones .card").prepend(clave);
+    const cupos = crear("p", "A la Libertadores van 3 por la tabla anual y estos 3 campeones.", "cupos");
+    clave.after(cupos);
+    const campeones = crear("div", "", "campeones");
+    cupos.after(campeones);
+    const bajada = crear("p", "", "sub-head");
+    document.querySelector("h1").after(bajada);
+    const renderTablas = renderizarTodo;
+    renderizarTodo = function () {
+      estado.seccion = "posiciones";
+      renderTablas();
+      clave.style.display = cupos.style.display = campeones.style.display = estado.torneo === "anual" ? "" : "none";
+      campeones.replaceChildren(...[["apertura", "Apertura"], ["clausura", "Clausura"], ["copaArgentina", "Copa Argentina"]].map(([k, t]) => {
+        const x = crear("div", t);
+        x.append(crear("b", EQUIPOS_POR_ID.get(CAMPEONES[k])?.nombre || "Por definir"));
+        return x;
+      }));
+      bajada.textContent = obtenerFilasTorneo("anual").some((f) => f.pj) ? formatearHora(estado.ultimaActualizacion) : "El Apertura arranca el fin de semana del 24 de enero";
+      if (estado.torneo === "anual") {
+        const d = destinos(), lider = obtenerFilasTorneo("anual")[0];
+        document.querySelectorAll("#cuerpo-tabla tr").forEach((tr) => {
+          const eq = porNombre(tr.querySelector(".club-nombre").textContent);
+          if (eq && d[eq.id]) tr.dataset.d = eq.id === lider.equipo.id ? "campeon" : d[eq.id][0];
+        });
+      }
+      document.querySelectorAll("#cuerpo-tabla .tag.des").forEach((n) => n.remove());
+      document.querySelectorAll("#cuerpo-tabla .tag.lib, #cuerpo-tabla .tag.sud").forEach((n) => {
+        const k = n.classList.contains("lib") ? "lib" : "sud";
+        n.replaceWith(logo(k, n.textContent));
+      });
+    };
+    document.addEventListener("click", (e) => { if (e.target.closest(".club-nombre")) e.stopImmediatePropagation(); }, true);
+
+    // ===== Píldoras por club =====
+    const renderPildoras = renderizarTodo;
+    renderizarTodo = function () {
+      renderPildoras();
+      const trofeo = () => crear("span", "trophy", "material-symbols-rounded");
+      const ref = clave.querySelector(".p-campeon");
+      if (!ref.querySelector(".material-symbols-rounded")) ref.prepend(trofeo());
+      document.querySelectorAll("#cuerpo-tabla tr[data-d]").forEach((tr) => {
+        const nombre = tr.querySelector(".club-nombre");
+        const info = crear("div", "", "club-info"), lista = crear("div", "", "pildoras");
+        const pildora = (k, texto, icono) => {
+          const x = crear("span", "", "pildora p-" + k);
+          x.append(icono, texto);
+          lista.append(x);
+        };
+        if (tr.dataset.d === "campeon") pildora("campeon", "Campeón", trofeo());
+        const copa = tr.querySelector(".club-cell .copa");
+        if (copa) {
+          const k = copa.title === "Libertadores" ? "lib" : "sud";
+          pildora(k, copa.title, copa);
+        }
+        if (!lista.children.length) return;
+        nombre.replaceWith(info);
+        info.append(nombre, lista);
+      });
+    };
 
     // Inicio inmediato + fetch a ESPN
     document.getElementById("ruta-escudos-info").textContent = `${baseEscudosSegura}*${EXTENSION_ESCUDOS}`;
