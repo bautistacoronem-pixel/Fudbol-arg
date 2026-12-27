@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liga Profesional Argentina 2027</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (respaldo de Netflix Sans) + Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200"
+  />
+
+  <style>
+    /*
+      Opcional: si contás con archivos locales de Netflix Sans en ./fonts/,
+      descomentá estos bloques para priorizarlos sobre Plus Jakarta Sans.
+    @font-face {
+      font-family: "Netflix Sans";
+      src: url("./fonts/NetflixSans-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Netflix Sans";
+      src: url("./fonts/NetflixSans-Medium.woff2") format("woff2");
+      font-weight: 500 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Netflix Sans";
+      src: url("./fonts/NetflixSans-Bold.woff2") format("woff2");
+      font-weight: 700 800;
+      font-display: swap;
+    }
+    */
+
+    :root {
+      color-scheme: light dark;
+      --md-bg: #f5f7fb;
+      --md-surface: #ffffff;
+      --md-surface-container: #edf1f7;
+      --md-surface-container-high: #e2e8f2;
+      --md-primary: #0b57d0;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #d3e3fd;
+      --md-on-primary-container: #041e49;
+      --md-text: #1b1f24;
+      --md-text-muted: #59636e;
+      --md-outline: #cfd7e2;
+      --md-outline-soft: #e6ecf3;
+      --md-row-hover: #f2f6fc;
+      --md-ok: #146c2e;
+      --md-ok-bg: #e6f4ea;
+      --md-warn: #7d4e00;
+      --md-warn-bg: #fef3d6;
+      --md-danger: #b3261e;
+      --md-danger-bg: #fce8e6;
+      --md-live: #c5221f;
+      --md-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.04);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 9999px;
+      --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    [data-theme="dark"] {
+      --md-bg: #0f1318;
+      --md-surface: #171c24;
+      --md-surface-container: #202733;
+      --md-surface-container-high: #2a3342;
+      --md-primary: #a8c7fa;
+      --md-on-primary: #062e6f;
+      --md-primary-container: #1f3b64;
+      --md-on-primary-container: #d3e3fd;
+      --md-text: #e6edf3;
+      --md-text-muted: #9aa5b4;
+      --md-outline: #303948;
+      --md-outline-soft: #252d3a;
+      --md-row-hover: #1d2430;
+      --md-ok: #81c995;
+      --md-ok-bg: #173422;
+      --md-warn: #fdd663;
+      --md-warn-bg: #3b2f10;
+      --md-danger: #f28b82;
+      --md-danger-bg: #3e1b18;
+      --md-live: #ff8983;
+      --md-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Netflix Sans", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--md-bg);
+      color: var(--md-text);
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .material-symbols-rounded {
+      font-family: "Material Symbols Rounded";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
+    }
+
+    .ms-sm {
+      font-size: 16px;
+      font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
+    }
+
+    .ms-lg {
+      font-size: 36px;
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 40;
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .girando {
+      animation: girar 850ms linear infinite;
+    }
+
+    @keyframes pulso {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 44px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      letter-spacing: 0.01em;
+    }
+
+    .badge-neutral {
+      background: var(--md-surface-container);
+      color: var(--md-text-muted);
+    }
+
+    .badge-ok {
+      background: var(--md-ok-bg);
+      color: var(--md-ok);
+    }
+
+    .badge-warn {
+      background: var(--md-warn-bg);
+      color: var(--md-warn);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface);
+      color: var(--md-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--md-surface-container);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-pill {
+      appearance: none;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface);
+      color: var(--md-text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-pill:hover {
+      background: var(--md-surface-container);
+    }
+
+    .btn-pill:active {
+      transform: scale(0.97);
+    }
+
+    .btn-pill:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-tonal {
+      border-color: transparent;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      height: 34px;
+      padding: 0 12px;
+      font-size: 0.78rem;
+    }
+
+    .btn-tonal:hover {
+      filter: brightness(0.96);
+      background: var(--md-primary-container);
+    }
+
+    /* Notice Banner */
+    .notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-soft);
+      font-size: 0.83rem;
+      color: var(--md-text);
+    }
+
+    .notice.warn {
+      background: var(--md-warn-bg);
+      color: var(--md-warn);
+      border-color: transparent;
+    }
+
+    .notice.error {
+      background: var(--md-danger-bg);
+      color: var(--md-danger);
+      border-color: transparent;
+    }
+
+    .notice[hidden] {
+      display: none;
+    }
+
+    .notice-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+    }
+
+    /* Navigation & Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      gap: 2px;
+      border-radius: var(--radius-pill);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-soft);
+    }
+
+    .segmented[hidden] {
+      display: none;
+    }
+
+    .nav-btn,
+    .sub-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--md-text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-btn:hover,
+    .sub-btn:hover {
+      color: var(--md-text);
+      background: var(--md-surface-container-high);
+    }
+
+    .nav-btn[aria-selected="true"] {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    .sub-btn[aria-pressed="true"] {
+      background: var(--md-surface);
+      color: var(--md-text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 300px;
+      min-width: 190px;
+      display: block;
+    }
+
+    .search-box[hidden] {
+      display: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--md-text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--md-text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear:hover {
+      background: var(--md-surface-container);
+      color: var(--md-text);
+    }
+
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 38px 0 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface);
+      color: var(--md-text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--md-text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--md-primary);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    /* Card */
+    .card {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--md-shadow);
+      overflow: hidden;
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--md-outline-soft);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-wrap .material-symbols-rounded {
+      color: var(--md-primary);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--md-text-muted);
+    }
+
+    /* Views */
+    .vista[hidden] {
+      display: none;
+    }
+
+    /* Standings Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 540px;
+    }
+
+    thead th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--md-text-muted);
+      padding: 11px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--md-outline-soft);
+      background: var(--md-surface);
+      user-select: none;
+    }
+
+    thead th.col-pos {
+      width: 56px;
+      padding-left: 16px;
+    }
+
+    thead th.col-club {
+      text-align: left;
+      padding-left: 8px;
+      min-width: 220px;
+    }
+
+    thead th.col-pts {
+      padding-right: 16px;
+      width: 64px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--md-outline-soft);
+      transition: background-color 120ms ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: var(--md-row-hover);
+    }
+
+    tbody tr.fila-playoff td.col-pos {
+      box-shadow: inset 4px 0 0 var(--md-ok);
+    }
+
+    tbody tr.fila-campeon td.col-pos {
+      box-shadow: inset 4px 0 0 var(--md-primary);
+    }
+
+    tbody tr.fila-descenso td.col-pos {
+      box-shadow: inset 4px 0 0 var(--md-danger);
+    }
+
+    tbody td {
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--md-text);
+      vertical-align: middle;
+    }
+
+    td.col-pos {
+      padding-left: 16px;
+      font-weight: 600;
+      color: var(--md-text-muted);
+    }
+
+    .pos-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      font-weight: 700;
+    }
+
+    .pos-pill.ok {
+      background: var(--md-ok-bg);
+      color: var(--md-ok);
+    }
+
+    .pos-pill.primary {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .pos-pill.danger {
+      background: var(--md-danger-bg);
+      color: var(--md-danger);
+    }
+
+    td.col-club {
+      text-align: left;
+      padding-left: 8px;
+    }
+
+    .club-cell {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .club-nombre {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    td.col-pts {
+      padding-right: 16px;
+      font-weight: 800;
+      color: var(--md-text);
+    }
+
+    td.col-muted {
+      color: var(--md-text-muted);
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--md-outline-soft);
+      background: var(--md-surface-container);
+      font-size: 0.78rem;
+      color: var(--md-text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.ok { background: var(--md-ok); }
+    .legend-dot.primary { background: var(--md-primary); }
+    .legend-dot.danger { background: var(--md-danger); }
+
+    /* Escudos */
+    .escudo-wrap {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .escudo-wrap.sm {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+    }
+
+    .escudo-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .escudo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .escudo-wrap.cargada .escudo-img {
+      opacity: 1;
+      position: relative;
+    }
+
+    .escudo-wrap.cargada .escudo-fallback {
+      display: none;
+    }
+
+    .escudo-wrap.sin-imagen .escudo-img {
+      display: none;
+    }
+
+    .escudo-wrap.sin-imagen .escudo-fallback {
+      display: inline-flex;
+    }
+
+    /* Matches Grid */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+      padding: 16px 20px 20px;
+    }
+
+    .match-card {
+      border: 1px solid var(--md-outline-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      background: var(--md-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--md-text-muted);
+      font-weight: 600;
+    }
+
+    .match-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--md-surface-container);
+      color: var(--md-text-muted);
+    }
+
+    .match-status.live {
+      background: var(--md-danger-bg);
+      color: var(--md-live);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulso 1.2s ease-in-out infinite;
+    }
+
+    .match-teams {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .match-club {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .match-club span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .match-score {
+      font-size: 1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 24px;
+      text-align: right;
+    }
+
+    .match-note {
+      font-size: 0.75rem;
+      color: var(--md-text-muted);
+      border-top: 1px solid var(--md-outline-soft);
+      padding-top: 8px;
+    }
+
+    /* Clasicos list */
+    .clasicos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+      padding: 16px 20px 20px;
+    }
+
+    .clasico-item {
+      border: 1px solid var(--md-outline-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--md-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .clasico-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--md-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .clasico-duelo {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .clasico-lado {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .clasico-lado.der {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .clasico-lado span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clasico-vs {
+      font-size: 0.72rem;
+      color: var(--md-text-muted);
+      font-weight: 700;
+    }
+
+    .clasico-nota {
+      font-size: 0.73rem;
+      color: var(--md-text-muted);
+    }
+
+    /* Playoffs Bracket */
+    .playoffs-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px 0;
+    }
+
+    .bracket-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 16px 20px 20px;
+    }
+
+    .bracket-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bracket-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--md-text-muted);
+      padding-left: 4px;
+    }
+
+    .tie-card {
+      border: 1px solid var(--md-outline-soft);
+      border-radius: var(--radius-md);
+      background: var(--md-bg);
+      overflow: hidden;
+    }
+
+    .tie-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+    }
+
+    .tie-row + .tie-row {
+      border-top: 1px solid var(--md-outline-soft);
+    }
+
+    .tie-club {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    .tie-club-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seed-pill {
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--md-surface-container-high);
+      color: var(--md-text);
+      font-size: 0.73rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tie-tag {
+      font-size: 0.7rem;
+      color: var(--md-text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .bracket-stages {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0 20px 20px;
+    }
+
+    .stage-box {
+      border: 1px dashed var(--md-outline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--md-surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stage-box strong {
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-box span {
+      font-size: 0.77rem;
+      color: var(--md-text-muted);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--md-text-muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 14px;
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--md-text-muted);
+    }
+
+    .footer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @media (max-width: 720px) {
+      .bracket-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .bracket-stages {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding: 14px 12px 32px;
+      }
+
+      .btn-pill .btn-label {
+        display: none;
+      }
+
+      .btn-pill {
+        width: 42px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .controls-left {
+        width: 100%;
+      }
+
+      .segmented {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+
+      .nav-btn,
+      .sub-btn {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        flex: 1 1 auto;
+      }
+
+      .search-box {
+        max-width: none;
+        width: 100%;
+      }
+
+      .col-goles {
+        display: none;
+      }
+
+      table {
+        min-width: 390px;
+      }
+
+      .card-header {
+        padding: 14px 16px;
+      }
+
+      thead th.col-club {
+        min-width: 165px;
+      }
+
+      .matches-grid,
+      .clasicos-grid {
+        grid-template-columns: 1fr;
+        padding: 12px 14px 16px;
+      }
+
+      .legend {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-eyebrow">
+          <span class="badge">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">calendar_today</span>
+            Temporada 2027
+          </span>
+          <span class="badge badge-neutral">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">shield</span>
+            <span id="estado-escudos">Escudos listos: 0/30</span>
+          </span>
+          <span class="badge badge-neutral" id="estado-api">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">cloud_sync</span>
+            <span id="estado-api-texto">Conectando ESPN...</span>
+          </span>
+        </div>
+        <h1>Liga Profesional Argentina 2027</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="btn-pill"
+          id="btn-actualizar"
+          aria-label="Actualizar datos desde ESPN"
+          title="Actualizar datos desde ESPN"
+        >
+          <span class="material-symbols-rounded" id="icono-actualizar" aria-hidden="true">refresh</span>
+          <span class="btn-label">Actualizar</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-tema"
+          aria-label="Cambiar entre modo claro y oscuro"
+          title="Cambiar tema"
+        >
+          <span class="material-symbols-rounded" id="icono-tema" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="notice" id="aviso-estado" role="status" hidden>
+      <span class="notice-text">
+        <span class="material-symbols-rounded ms-sm" id="aviso-icono" aria-hidden="true">info</span>
+        <span id="aviso-texto"></span>
+      </span>
+      <button type="button" class="btn-pill btn-tonal" id="btn-modo-preview" hidden></button>
+    </div>
+
+    <section class="controls" aria-label="Navegación y filtros">
+      <div class="controls-left">
+        <div class="segmented" role="tablist" aria-label="Secciones principales">
+          <button type="button" class="nav-btn" role="tab" data-seccion="posiciones" aria-selected="true">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">table_chart</span>
+            <span>Posiciones</span>
+          </button>
+          <button type="button" class="nav-btn" role="tab" data-seccion="partidos" aria-selected="false">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">sports_soccer</span>
+            <span>Partidos</span>
+          </button>
+          <button type="button" class="nav-btn" role="tab" data-seccion="playoffs" aria-selected="false">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">account_tree</span>
+            <span>Playoffs</span>
+          </button>
+        </div>
+
+        <div class="segmented" id="grupo-torneo" role="group" aria-label="Seleccionar torneo">
+          <button type="button" class="sub-btn" data-torneo="apertura" aria-pressed="true">Apertura</button>
+          <button type="button" class="sub-btn" data-torneo="clausura" aria-pressed="false">Clausura</button>
+          <button type="button" class="sub-btn" data-torneo="anual" id="btn-anual" aria-pressed="false">Anual</button>
+        </div>
+      </div>
+
+      <label class="search-box" id="contenedor-buscador" aria-label="Buscar club">
+        <span class="material-symbols-rounded search-icon" aria-hidden="true">search</span>
+        <input
+          type="search"
+          id="buscador"
+          class="search-input"
+          placeholder="Buscar club..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="search-clear"
+          id="btn-limpiar"
+          aria-label="Limpiar búsqueda"
+          hidden
+        >
+          <span class="material-symbols-rounded ms-sm" aria-hidden="true">close</span>
+        </button>
+      </label>
+    </section>
+
+    <!-- VISTA 1: POSICIONES -->
+    <section class="vista" id="vista-posiciones" aria-live="polite">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="material-symbols-rounded" id="icono-tabla" aria-hidden="true">table_chart</span>
+            <h2 class="card-title" id="titulo-tabla">Apertura 2027 — Tabla Única</h2>
+          </div>
+          <span class="card-subtitle" id="subtitulo-tabla">30 equipos · Todos contra todos · Previa en 0 puntos</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-pos" scope="col">#</th>
+                <th class="col-club" scope="col">Club</th>
+                <th scope="col" title="Partidos jugados">PJ</th>
+                <th scope="col" title="Ganados">G</th>
+                <th scope="col" title="Empatados">E</th>
+                <th scope="col" title="Perdidos">P</th>
+                <th scope="col" class="col-goles" title="Goles a favor">GF</th>
+                <th scope="col" class="col-goles" title="Goles en contra">GC</th>
+                <th scope="col" title="Diferencia de gol">DG</th>
+                <th class="col-pts" scope="col" title="Puntos">PTS</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="sin-resultados-tabla" hidden>
+          <span class="material-symbols-rounded ms-lg" aria-hidden="true">search_off</span>
+          <span>No se encontraron clubes con ese filtro.</span>
+        </div>
+
+        <div class="legend" id="leyenda-tabla"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: PARTIDOS -->
+    <section class="vista" id="vista-partidos" aria-live="polite" hidden>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="material-symbols-rounded" aria-hidden="true">scoreboard</span>
+            <h2 class="card-title">Partidos de la jornada (ESPN)</h2>
+          </div>
+          <span class="card-subtitle" id="subtitulo-partidos">Sin partidos activos todavía</span>
+        </div>
+
+        <div class="matches-grid" id="lista-partidos"></div>
+
+        <div class="empty-state" id="sin-partidos" hidden>
+          <span class="material-symbols-rounded ms-lg" aria-hidden="true">event_busy</span>
+          <span id="sin-partidos-texto">Sin partidos activos por el momento. El Apertura 2027 arranca el fin de semana del 24 de enero.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="material-symbols-rounded" aria-hidden="true">local_fire_department</span>
+            <h2 class="card-title">Los 15 clásicos / emparejamientos 2027</h2>
+          </div>
+          <span class="card-subtitle">Se juegan ida y vuelta con localía invertida</span>
+        </div>
+
+        <div class="clasicos-grid" id="lista-clasicos"></div>
+
+        <div class="empty-state" id="sin-clasicos" hidden>
+          <span class="material-symbols-rounded ms-lg" aria-hidden="true">search_off</span>
+          <span>Ningún clásico coincide con tu búsqueda.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: PLAYOFFS -->
+    <section class="vista" id="vista-playoffs" aria-live="polite" hidden>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="material-symbols-rounded" aria-hidden="true">account_tree</span>
+            <h2 class="card-title" id="titulo-playoffs">Playoffs — Octavos de Final (Apertura 2027)</h2>
+          </div>
+          <span class="card-subtitle" id="subtitulo-playoffs">Provisorio · Cruces según tabla única de 30 equipos</span>
+        </div>
+
+        <div class="playoffs-info">
+          <span class="badge badge-ok">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">stadium</span>
+            Octavos y cuartos: localía del mejor ubicado
+          </span>
+          <span class="badge badge-neutral">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">location_on</span>
+            Semifinales y final: estadio neutral
+          </span>
+          <span class="badge badge-neutral">
+            <span class="material-symbols-rounded ms-sm" aria-hidden="true">sports</span>
+            Sin ventaja deportiva · penales si empatan
+          </span>
+        </div>
+
+        <div class="bracket-wrap" id="cuadro-playoffs"></div>
+
+        <div class="bracket-stages">
+          <div class="stage-box">
+            <strong>
+              <span class="material-symbols-rounded ms-sm" aria-hidden="true">filter_4</span>
+              Cuartos de final
+            </strong>
+            <span>4 cruces a partido único en la cancha del mejor posicionado.</span>
+          </div>
+          <div class="stage-box">
+            <strong>
+              <span class="material-symbols-rounded ms-sm" aria-hidden="true">filter_2</span>
+              Semifinales
+            </strong>
+            <span>2 cruces a partido único en estadio neutral.</span>
+          </div>
+          <div class="stage-box">
+            <strong>
+              <span class="material-symbols-rounded ms-sm" aria-hidden="true">trophy</span>
+              Final
+            </strong>
+            <span>Partido único en estadio neutral. Si empatan, definición por penales.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-item">
+        <span class="material-symbols-rounded ms-sm" aria-hidden="true">update</span>
+        <span id="ultima-actualizacion">Sin actualizar aún</span>
+      </span>
+      <span class="footer-item">
+        <span class="material-symbols-rounded ms-sm" aria-hidden="true">folder</span>
+        <span id="ruta-escudos-info"></span>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // 1. CONFIGURACIÓN CENTRALIZADA (ESCUDOS + API PÚBLICA ESPN)
+    // =========================================================================
+    const BASE_ESCUDOS = "./escudos/";
+    // Alternativa si subís los escudos a otro repositorio público (jsDelivr CDN):
+    // const BASE_ESCUDOS = "https://cdn.jsdelivr.net/gh/usuario/repo@main/escudos/";
+    const EXTENSION_ESCUDOS = ".png";
+
+    const API_STANDINGS = "https://site.api.espn.com/apis/v2/sports/soccer/arg.1/standings";
+    const API_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard";
+    const TEMPORADA_OBJETIVO = 2027;
+    const CACHE_KEY = "tablas-afa-2027-cache-v1";
+    const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
+
+    // Opcional: podés cargar IDs numéricos de ESPN acá si los querés fijar manualmente.
+    // Nunca usamos la abreviatura de 3 letras (River e Ind. Rivadavia comparten "RIV").
+    const MAPA_ESPN_ID = {};
+
+    // =========================================================================
+    // 2. DATOS SEPARADOS DE LA VISTA (30 CLUBES 2027 + ARCHIVOS DE primeradivision.zip)
+    // =========================================================================
+    const EQUIPOS = [
+      { id: "argentinos-juniors", nombre: "Argentinos Juniors", archivo: "argentinos", color: "#b3261e", alias: ["argentinos juniors", "argentinos", "aa argentinos juniors", "argentinos jrs"] },
+      { id: "atletico-tucuman", nombre: "Atlético Tucumán", archivo: "atleticotucuman", color: "#1d6fa5", alias: ["atletico tucuman", "atl tucuman", "atletico de tucuman"] },
+      { id: "banfield", nombre: "Banfield", archivo: "banfield", color: "#1b6e42", alias: ["banfield"] },
+      { id: "barracas-central", nombre: "Barracas Central", archivo: "barracas", color: "#a8202b", alias: ["barracas central", "barracas"] },
+      { id: "belgrano", nombre: "Belgrano", archivo: "belgrano", color: "#006d9e", alias: ["belgrano", "belgrano de cordoba", "belgrano cordoba"] },
+      { id: "boca-juniors", nombre: "Boca Juniors", archivo: "boca", color: "#103a7a", alias: ["boca juniors", "boca", "boca jrs"] }, // alternativa ZIP: "boca_2026"
+      { id: "central-cordoba-sde", nombre: "Central Córdoba (SdE)", archivo: "centralcordoba", color: "#2f3338", alias: ["central cordoba sde", "central cordoba", "central cordoba de santiago del estero", "central cordoba santiago del estero", "central cordoba se"] },
+      { id: "defensa-y-justicia", nombre: "Defensa y Justicia", archivo: "defensa", color: "#1e6b3a", alias: ["defensa y justicia", "defensa"] },
+      { id: "deportivo-madryn", nombre: "Deportivo Madryn", archivo: "deportivo_madryn", color: "#7a5901", alias: ["deportivo madryn", "dep madryn"] },
+      { id: "deportivo-riestra", nombre: "Deportivo Riestra", archivo: "riestra", color: "#2b2e33", alias: ["deportivo riestra", "riestra", "dep riestra"] },
+      { id: "estudiantes-lp", nombre: "Estudiantes (LP)", archivo: "estudiantes", color: "#a61c24", alias: ["estudiantes lp", "estudiantes de la plata", "estudiantes la plata", "estudiantes"] }, // alternativa ZIP: "estudiantes2"
+      { id: "gimnasia-lp", nombre: "Gimnasia (LP)", archivo: "gimnasia", color: "#1c3f6e", alias: ["gimnasia lp", "gimnasia la plata", "gimnasia de la plata", "gimnasia y esgrima la plata", "gimnasia y esgrima de la plata", "gimnasia y esgrima lp", "gimnasia"] },
+      { id: "gimnasia-mendoza", nombre: "Gimnasia (Mendoza)", archivo: "gimnasiamendoza", color: "#33373d", alias: ["gimnasia mendoza", "gimnasia de mendoza", "gimnasia y esgrima mendoza", "gimnasia y esgrima de mendoza", "gimnasia mza", "gimnasia y esgrima mza"] },
+      { id: "godoy-cruz", nombre: "Godoy Cruz", archivo: "godoycruz", color: "#174d8c", alias: ["godoy cruz", "godoy cruz antonio tomba"] },
+      { id: "huracan", nombre: "Huracán", archivo: "huracan", color: "#b02028", alias: ["huracan"] },
+      { id: "independiente", nombre: "Independiente", archivo: "independiente", color: "#a6192e", alias: ["independiente"] }, // alternativa ZIP: "independiente2"
+      { id: "independiente-rivadavia", nombre: "Independiente Rivadavia", archivo: "independienteriv", color: "#1b3b73", alias: ["independiente rivadavia", "ind rivadavia", "independiente rivadavia mendoza", "independiente rivadavia de mendoza", "independiente mendoza"] },
+      { id: "instituto", nombre: "Instituto", archivo: "instituto", color: "#a31e22", alias: ["instituto", "instituto de cordoba", "instituto cordoba", "instituto acc"] },
+      { id: "lanus", nombre: "Lanús", archivo: "lanus", color: "#6e1b2d", alias: ["lanus"] },
+      { id: "newells-old-boys", nombre: "Newell's Old Boys", archivo: "newells", color: "#9c1922", alias: ["newells old boys", "newells", "newells old boy", "nob"] },
+      { id: "platense", nombre: "Platense", archivo: "platense", color: "#5c4033", alias: ["platense"] },
+      { id: "racing-club", nombre: "Racing Club", archivo: "racing", color: "#1d6fa5", alias: ["racing club", "racing", "racing de avellaneda"] }, // alternativa ZIP: "racing2"
+      { id: "river-plate", nombre: "River Plate", archivo: "river", color: "#c01824", alias: ["river plate", "river"] },
+      { id: "rosario-central", nombre: "Rosario Central", archivo: "rosariocentral", color: "#153d7a", alias: ["rosario central", "central"] },
+      { id: "san-lorenzo", nombre: "San Lorenzo", archivo: "sanlorenzo", color: "#1d3c78", alias: ["san lorenzo", "san lorenzo de almagro"] }, // alternativa ZIP: "Copia de sanlorenzo"
+      { id: "sarmiento-j", nombre: "Sarmiento (J)", archivo: "sarmiento", color: "#1c6b43", alias: ["sarmiento j", "sarmiento junin", "sarmiento de junin", "sarmiento"] },
+      { id: "talleres-c", nombre: "Talleres (C)", archivo: "talleres", color: "#15345c", alias: ["talleres c", "talleres cordoba", "talleres de cordoba", "talleres"] },
+      { id: "tigre", nombre: "Tigre", archivo: "tigre", color: "#143f75", alias: ["tigre"] },
+      { id: "union", nombre: "Unión", archivo: "union", color: "#b8252a", alias: ["union", "union santa fe", "union de santa fe"] },
+      { id: "velez-sarsfield", nombre: "Vélez Sarsfield", archivo: "velez", color: "#0f4c81", alias: ["velez sarsfield", "velez"] }
+    ];
+
+    // 15 clásicos / emparejamientos fijos 2027 (se juegan en la misma fecha de Apertura y Clausura)
+    const CLASICOS_2027 = [
+      { fecha: 1, local: "tigre", visitante: "velez-sarsfield" },
+      { fecha: 2, local: "atletico-tucuman", visitante: "central-cordoba-sde" },
+      { fecha: 3, local: "gimnasia-mendoza", visitante: "independiente-rivadavia" },
+      { fecha: 4, local: "newells-old-boys", visitante: "rosario-central" },
+      { fecha: 5, local: "godoy-cruz", visitante: "deportivo-madryn" },
+      { fecha: 6, local: "lanus", visitante: "banfield" },
+      { fecha: 7, local: "gimnasia-lp", visitante: "estudiantes-lp" },
+      { fecha: 8, local: "union", visitante: "instituto" },
+      { fecha: 9, local: "belgrano", visitante: "talleres-c" },
+      { fecha: 10, local: "boca-juniors", visitante: "river-plate", nota: "4 de abril (La Bombonera) · 12 de septiembre (Monumental)" },
+      { fecha: 11, local: "san-lorenzo", visitante: "huracan" },
+      { fecha: 12, local: "racing-club", visitante: "independiente" },
+      { fecha: 13, local: "barracas-central", visitante: "deportivo-riestra" },
+      { fecha: 14, local: "argentinos-juniors", visitante: "platense" },
+      { fecha: 15, local: "sarmiento-j", visitante: "defensa-y-justicia" }
+    ];
+
+    // =========================================================================
+    // 3. ESTADO E ÍNDICES DE NORMALIZACIÓN
+    // =========================================================================
+    const estado = {
+      seccion: "posiciones", // "posiciones" | "partidos" | "playoffs"
+      torneo: "apertura", // "apertura" | "clausura" | "anual"
+      filtro: "",
+      cargando: false,
+      mostrarTemporadaPrevia: false,
+      seasonEspn: null,
+      standings2027: { apertura: {}, clausura: {} },
+      standingsPrevio: { apertura: {}, clausura: {}, otros: {} },
+      partidos: [],
+      errorStandings: null,
+      errorScoreboard: null,
+      ultimaActualizacion: null
+    };
+
+    const estadoEscudos = new Map();
+    const baseEscudosSegura = BASE_ESCUDOS.endsWith("/") ? BASE_ESCUDOS : BASE_ESCUDOS + "/";
+
+    const EQUIPOS_POR_ID = new Map(EQUIPOS.map((eq) => [eq.id, eq]));
+
+    function normalizarClave(texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/['’]/g, "")
+        .replace(/[`.()\-_/]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    function quitarPrefijoClub(clave) {
+      return clave
+        .replace(/^(club atletico|club social y deportivo|club deportivo|asociacion atletica|club|ca|cd|csyd|csir|aa)\s+/, "")
+        .trim();
+    }
+
+    // Mapa exacto alias -> equipo (evita colisiones como "RIV" o "Independiente" vs "Ind. Rivadavia")
+    const INDICE_ALIAS = new Map();
+    for (const eq of EQUIPOS) {
+      INDICE_ALIAS.set(normalizarClave(eq.nombre), eq);
+      INDICE_ALIAS.set(normalizarClave(eq.id), eq);
+      for (const al of eq.alias || []) {
+        INDICE_ALIAS.set(normalizarClave(al), eq);
+      }
+    }
+
+    function resolverEquipoLocal(espnTeam) {
+      if (!espnTeam) return null;
+
+      const idNum = espnTeam.id != null ? String(espnTeam.id) : "";
+      if (idNum && MAPA_ESPN_ID[idNum] && EQUIPOS_POR_ID.has(MAPA_ESPN_ID[idNum])) {
+        return EQUIPOS_POR_ID.get(MAPA_ESPN_ID[idNum]);
+      }
+
+      const candidatos = [
+        espnTeam.displayName,
+        espnTeam.name,
+        espnTeam.shortDisplayName,
+        espnTeam.slug ? String(espnTeam.slug).replace(/^[a-z]{3}\./i, "") : ""
+      ];
+
+      for (const c of candidatos) {
+        if (!c) continue;
+        const k = normalizarClave(c);
+        if (INDICE_ALIAS.has(k)) return INDICE_ALIAS.get(k);
+        const kSinPrefijo = quitarPrefijoClub(k);
+        if (INDICE_ALIAS.has(kSinPrefijo)) return INDICE_ALIAS.get(kSinPrefijo);
+      }
+
+      return null;
+    }
+
+    function colorDesdeTexto(texto) {
+      const paleta = ["#1d4ed8", "#0f766e", "#7c2d12", "#6d28d9", "#b91c1c", "#334155"];
+      let hash = 0;
+      const s = String(texto || "");
+      for (let i = 0; i < s.length; i++) {
+        hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+      }
+      return paleta[hash % paleta.length];
+    }
+
+    function obtenerArchivoEscudo(equipo) {
+      if (!equipo?.archivo) return "";
+      return equipo.archivo.toLowerCase().endsWith(EXTENSION_ESCUDOS.toLowerCase())
+        ? equipo.archivo
+        : equipo.archivo + EXTENSION_ESCUDOS;
+    }
+
+    function obtenerIniciales(nombre) {
+      const palabras = String(nombre || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[()]/g, " ")
+        .split(/\s+/)
+        .filter(Boolean)
+        .filter((p) => !["de", "del", "la", "y"].includes(p.toLowerCase()));
+
+      if (palabras.length === 0) return "?";
+      if (palabras.length === 1) return palabras[0].slice(0, 2).toUpperCase();
+      return (palabras[0][0] + palabras[1][0]).toUpperCase();
+    }
+
+    function statsEnCero() {
+      return { pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, dg: 0, pts: 0 };
+    }
+
+    function sumarStats(a, b) {
+      const gf = (a.gf || 0) + (b.gf || 0);
+      const gc = (a.gc || 0) + (b.gc || 0);
+      return {
+        pj: (a.pj || 0) + (b.pj || 0),
+        g: (a.g || 0) + (b.g || 0),
+        e: (a.e || 0) + (b.e || 0),
+        p: (a.p || 0) + (b.p || 0),
+        gf,
+        gc,
+        dg: gf - gc,
+        pts: (a.pts || 0) + (b.pts || 0)
+      };
+    }
+
+    // =========================================================================
+    // 4. PARSEO DEFENSIVO DE LA API DE ESPN (arg.1)
+    // =========================================================================
+    function leerStat(stats, nombres) {
+      if (!Array.isArray(stats)) return 0;
+      for (const nombre of nombres) {
+        const hallado = stats.find((s) => s?.name === nombre);
+        if (!hallado) continue;
+        if (hallado.value !== undefined && hallado.value !== null && Number.isFinite(Number(hallado.value))) {
+          return Number(hallado.value);
+        }
+        const parsed = parseInt(String(hallado.displayValue || "").replace(/[^\d-]/g, ""), 10);
+        if (Number.isFinite(parsed)) return parsed;
+      }
+      return 0;
+    }
+
+    function recolectarGruposStandings(nodo, contexto, salida) {
+      if (!nodo || typeof nodo !== "object") return;
+      const nombreLocal = [contexto, nodo.name, nodo.abbreviation].filter(Boolean).join(" ").trim();
+      const year = nodo.season?.year ?? null;
+
+      if (Array.isArray(nodo.standings?.entries) && nodo.standings.entries.length > 0) {
+        salida.push({
+          nombre: nombreLocal,
+          year: year ? Number(year) : null,
+          entries: nodo.standings.entries
+        });
+      }
+
+      if (Array.isArray(nodo.children)) {
+        for (const child of nodo.children) {
+          recolectarGruposStandings(child, nombreLocal, salida);
+        }
+      }
+    }
+
+    function parsearStandingsEspn(data) {
+      const resultado = {
+        seasonYear: null,
+        apertura: {},
+        clausura: {},
+        otros: {}
+      };
+
+      const grupos = [];
+      recolectarGruposStandings(data, "", grupos);
+
+      const yearsEncontrados = grupos.map((g) => g.year).filter((y) => Number.isFinite(y));
+      if (data?.season?.year) {
+        resultado.seasonYear = Number(data.season.year);
+      } else if (yearsEncontrados.length > 0) {
+        resultado.seasonYear = Math.max(...yearsEncontrados);
+      } else if (grupos.length > 0) {
+        const matchAnio = JSON.stringify(data?.children?.[0]?.name || data?.name || "").match(/\b(202[4-9])\b/);
+        if (matchAnio) resultado.seasonYear = Number(matchAnio[1]);
+      }
+
+      for (const grupo of grupos) {
+        const n = normalizarClave(grupo.nombre);
+        let bucket = "otros";
+        if (n.includes("apertura")) bucket = "apertura";
+        else if (n.includes("clausura")) bucket = "clausura";
+
+        for (const entry of grupo.entries) {
+          const team = entry?.team;
+          if (!team) continue;
+
+          const local = resolverEquipoLocal(team);
+          const key = local ? local.id : `espn-${team.id || normalizarClave(team.displayName || team.name)}`;
+          const statsArr = entry?.stats || [];
+
+          const gf = leerStat(statsArr, ["pointsFor", "goalsFor"]);
+          const gc = leerStat(statsArr, ["pointsAgainst", "goalsAgainst"]);
+          const dgLeida = statsArr.some((s) => s?.name === "pointDifferential" || s?.name === "goalDifference")
+            ? leerStat(statsArr, ["pointDifferential", "goalDifference"])
+            : gf - gc;
+
+          const registro = {
+            equipo: local || {
+              id: key,
+              nombre: team.displayName || team.name || "Club",
+              archivo: "",
+              color: colorDesdeTexto(team.displayName || team.name || key)
+            },
+            pj: leerStat(statsArr, ["gamesPlayed"]),
+            g: leerStat(statsArr, ["wins"]),
+            e: leerStat(statsArr, ["ties", "draws"]),
+            p: leerStat(statsArr, ["losses"]),
+            gf,
+            gc,
+            dg: dgLeida,
+            pts: leerStat(statsArr, ["points"])
+          };
+
+          resultado[bucket][key] = registro;
+        }
+      }
+
+      // Si ESPN entregó un solo grupo sin mencionar Apertura ni Clausura, lo asignamos al torneo actual
+      const tieneAp = Object.keys(resultado.apertura).length > 0;
+      const tieneCl = Object.keys(resultado.clausura).length > 0;
+      const tieneOtros = Object.keys(resultado.otros).length > 0;
+      if (!tieneAp && !tieneCl && tieneOtros) {
+        resultado.apertura = { ...resultado.otros };
+      }
+
+      return resultado;
+    }
+
+    function parsearScoreboardEspn(data) {
+      const eventos = Array.isArray(data?.events) ? data.events : [];
+      const partidos = [];
+
+      for (const ev of eventos) {
+        const comp = ev?.competitions?.[0];
+        const competitors = Array.isArray(comp?.competitors) ? comp.competitors : [];
+
+        // Siempre por homeAway, nunca por índice
+        const homeRaw = competitors.find((c) => c?.homeAway === "home");
+        const awayRaw = competitors.find((c) => c?.homeAway === "away");
+        if (!homeRaw || !awayRaw) continue;
+
+        const homeEquipo = resolverEquipoLocal(homeRaw.team) || {
+          id: `espn-${homeRaw.team?.id || "home"}`,
+          nombre: homeRaw.team?.displayName || homeRaw.team?.name || "Local",
+          archivo: "",
+          color: colorDesdeTexto(homeRaw.team?.displayName || "L")
+        };
+
+        const awayEquipo = resolverEquipoLocal(awayRaw.team) || {
+          id: `espn-${awayRaw.team?.id || "away"}`,
+          nombre: awayRaw.team?.displayName || awayRaw.team?.name || "Visitante",
+          archivo: "",
+          color: colorDesdeTexto(awayRaw.team?.displayName || "V")
+        };
+
+        const statusType = ev?.status?.type || comp?.status?.type || {};
+        const scoreHome = homeRaw.score !== undefined && homeRaw.score !== null && homeRaw.score !== "" ? String(homeRaw.score) : "–";
+        const scoreAway = awayRaw.score !== undefined && awayRaw.score !== null && awayRaw.score !== "" ? String(awayRaw.score) : "–";
+
+        partidos.push({
+          id: String(ev.id || `${homeEquipo.id}-${awayEquipo.id}`),
+          fechaISO: ev.date || comp?.date || null,
+          estado: statusType.shortDetail || statusType.description || "Programado",
+          tipoEstado: statusType.state || "pre", // "pre" | "in" | "post"
+          estadio: comp?.venue?.fullName || "",
+          local: homeEquipo,
+          visitante: awayEquipo,
+          golesLocal: scoreHome,
+          golesVisitante: scoreAway
+        });
+      }
+
+      return partidos;
+    }
+
+    function formatearFechaArgentina(iso) {
+      if (!iso) return "";
+      const fecha = new Date(iso);
+      if (Number.isNaN(fecha.getTime())) return "";
+      try {
+        return new Intl.DateTimeFormat("es-AR", {
+          timeZone: "America/Argentina/Buenos_Aires",
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(fecha);
+      } catch {
+        return fecha.toLocaleString("es-AR");
+      }
+    }
+
+    function formatearHora(ms) {
+      if (!ms) return "Sin actualizar aún";
+      try {
+        const hora = new Intl.DateTimeFormat("es-AR", {
+          timeZone: "America/Argentina/Buenos_Aires",
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(new Date(ms));
+        return `Actualizado ${hora} (hora AR)`;
+      } catch {
+        return "Actualizado";
+      }
+    }
+
+    // =========================================================================
+    // 5. RED, CACHÉ LOCAL Y SINCRONIZACIÓN
+    // =========================================================================
+    async function fetchJsonConTimeout(url, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const resp = await fetch(url, { signal: controller.signal, cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return await resp.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function leerCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function guardarCache(payload) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+      } catch {
+        // Ignora errores de cuota o modo privado
+      }
+    }
+
+    function aplicarDatosCrudos(standingsRaw, scoreboardRaw, timestamp) {
+      if (standingsRaw) {
+        const parsed = parsearStandingsEspn(standingsRaw);
+        estado.seasonEspn = parsed.seasonYear;
+
+        if (parsed.seasonYear && parsed.seasonYear >= TEMPORADA_OBJETIVO) {
+          estado.standings2027 = {
+            apertura: parsed.apertura,
+            clausura: parsed.clausura
+          };
+          estado.standingsPrevio = { apertura: {}, clausura: {}, otros: {} };
+        } else {
+          // Guardamos la temporada previa (ej. 2026) aparte para no mezclarla con 2027
+          estado.standingsPrevio = {
+            apertura: parsed.apertura,
+            clausura: parsed.clausura,
+            otros: parsed.otros
+          };
+          estado.standings2027 = { apertura: {}, clausura: {} };
+        }
+      }
+
+      if (scoreboardRaw) {
+        estado.partidos = parsearScoreboardEspn(scoreboardRaw);
+      }
+
+      if (timestamp) {
+        estado.ultimaActualizacion = timestamp;
+      }
+    }
+
+    async function sincronizarEspn(forzar = false) {
+      if (estado.cargando) return;
+
+      const cache = leerCache();
+      if (!forzar && cache && Date.now() - cache.timestamp < CACHE_TTL_MS) {
+        aplicarDatosCrudos(cache.standingsRaw, cache.scoreboardRaw, cache.timestamp);
+        renderizarTodo();
+        return;
+      }
+
+      estado.cargando = true;
+      estado.errorStandings = null;
+      estado.errorScoreboard = null;
+      actualizarBotonCarga();
+
+      const [resStandings, resScoreboard] = await Promise.allSettled([
+        fetchJsonConTimeout(API_STANDINGS),
+        fetchJsonConTimeout(API_SCOREBOARD)
+      ]);
+
+      const standingsRaw = resStandings.status === "fulfilled" ? resStandings.value : cache?.standingsRaw || null;
+      const scoreboardRaw = resScoreboard.status === "fulfilled" ? resScoreboard.value : cache?.scoreboardRaw || null;
+
+      if (resStandings.status === "rejected") {
+        estado.errorStandings = resStandings.reason?.message || "Sin conexión con posiciones";
+      }
+      if (resScoreboard.status === "rejected") {
+        estado.errorScoreboard = resScoreboard.reason?.message || "Sin conexión con partidos";
+      }
+
+      const huboAlgunoNuevo = resStandings.status === "fulfilled" || resScoreboard.status === "fulfilled";
+      const timestamp = huboAlgunoNuevo ? Date.now() : cache?.timestamp || null;
+
+      if (huboAlgunoNuevo) {
+        guardarCache({ timestamp, standingsRaw, scoreboardRaw });
+      }
+
+      aplicarDatosCrudos(standingsRaw, scoreboardRaw, timestamp);
+
+      estado.cargando = false;
+      actualizarBotonCarga();
+      renderizarTodo();
+    }
+
+    // =========================================================================
+    // 6. ESCUDOS (LAZY + OBJECT-FIT + FALLBACK SIN BUCLES)
+    // =========================================================================
+    const elContadorEscudos = document.getElementById("estado-escudos");
+
+    function actualizarContadorEscudos() {
+      let cargados = 0;
+      for (const valor of estadoEscudos.values()) {
+        if (valor === "ok") cargados += 1;
+      }
+      elContadorEscudos.textContent = `Escudos listos: ${cargados}/${EQUIPOS.length}`;
+    }
+
+    function crearNodoEscudo(equipo, tamano = "") {
+      const wrap = document.createElement("span");
+      wrap.className = "escudo-wrap" + (tamano ? ` ${tamano}` : "");
+
+      const fallback = document.createElement("span");
+      fallback.className = "escudo-fallback";
+      fallback.style.backgroundColor = equipo.color || "#475569";
+      fallback.setAttribute("aria-hidden", "true");
+      fallback.textContent = obtenerIniciales(equipo.nombre);
+      wrap.appendChild(fallback);
+
+      const archivo = obtenerArchivoEscudo(equipo);
+      if (!archivo) {
+        wrap.classList.add("sin-imagen");
+        return wrap;
+      }
+
+      const ruta = baseEscudosSegura + encodeURIComponent(archivo);
+      if (estadoEscudos.get(ruta) === "error") {
+        wrap.classList.add("sin-imagen");
+        return wrap;
+      }
+
+      const img = document.createElement("img");
+      img.className = "escudo-img";
+      img.alt = `Escudo de ${equipo.nombre}`;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      img.addEventListener(
+        "load",
+        () => {
+          estadoEscudos.set(ruta, "ok");
+          wrap.classList.add("cargada");
+          actualizarContadorEscudos();
+        },
+        { once: true }
+      );
+
+      img.onerror = () => {
+        img.onerror = null;
+        estadoEscudos.set(ruta, "error");
+        wrap.classList.add("sin-imagen");
+        actualizarContadorEscudos();
+      };
+
+      img.src = ruta;
+      wrap.appendChild(img);
+      return wrap;
+    }
+
+    // =========================================================================
+    // 7. CÁLCULO DE FILAS
+    // =========================================================================
+    function tieneDatosTemporadaPrevia() {
+      return (
+        Object.keys(estado.standingsPrevio.apertura).length > 0 ||
+        Object.keys(estado.standingsPrevio.clausura).length > 0 ||
+        Object.keys(estado.standingsPrevio.otros).length > 0
+      );
+    }
+
+    function obtenerFilasTorneo(torneo) {
+      const fuente = estado.mostrarTemporadaPrevia ? estado.standingsPrevio : estado.standings2027;
+      const esPreviewPrevia = estado.mostrarTemporadaPrevia && tieneDatosTemporadaPrevia();
+
+      if (esPreviewPrevia) {
+        const ids = new Set([
+          ...Object.keys(fuente.apertura),
+          ...Object.keys(fuente.clausura),
+          ...Object.keys(fuente.otros)
+        ]);
+        const mapaTorneo = torneo === "anual" ? null : fuente[torneo];
+        const hayTorneo = mapaTorneo && Object.keys(mapaTorneo).length > 0;
+
+        const filas = Array.from(ids).map((id) => {
+          const base = fuente.apertura[id] || fuente.clausura[id] || fuente.otros[id];
+          if (torneo === "anual") {
+            const ap = fuente.apertura[id] || statsEnCero();
+            const cl = fuente.clausura[id] || statsEnCero();
+            return { equipo: base.equipo, ...sumarStats(ap, cl) };
+          }
+          const reg = hayTorneo ? fuente[torneo][id] : null;
+          return { equipo: base.equipo, ...(reg || statsEnCero()) };
+        });
+
+        filas.sort((a, b) => {
+          if (b.pts !== a.pts) return b.pts - a.pts;
+          if (b.dg !== a.dg) return b.dg - a.dg;
+          if (b.gf !== a.gf) return b.gf - a.gf;
+          return a.equipo.nombre.localeCompare(b.equipo.nombre, "es");
+        });
+
+        return filas.map((f, i) => ({ ...f, pos: i + 1 }));
+      }
+
+      // Base oficial 2027: los 30 clubes (si ESPN aún no publicó 2027, quedan en 0 puntos)
+      const filas = EQUIPOS.map((eq) => {
+        if (torneo === "anual") {
+          const ap = fuente.apertura[eq.id] || statsEnCero();
+          const cl = fuente.clausura[eq.id] || statsEnCero();
+          return { equipo: eq, ...sumarStats(ap, cl) };
+        }
+        const reg = fuente[torneo]?.[eq.id];
+        return {
+          equipo: eq,
+          pj: reg?.pj || 0,
+          g: reg?.g || 0,
+          e: reg?.e || 0,
+          p: reg?.p || 0,
+          gf: reg?.gf || 0,
+          gc: reg?.gc || 0,
+          dg: reg?.dg || 0,
+          pts: reg?.pts || 0
+        };
+      });
+
+      filas.sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        if (b.dg !== a.dg) return b.dg - a.dg;
+        if (b.gf !== a.gf) return b.gf - a.gf;
+        return a.equipo.nombre.localeCompare(b.equipo.nombre, "es");
+      });
+
+      return filas.map((f, i) => ({ ...f, pos: i + 1 }));
+    }
+
+    // =========================================================================
+    // 8. RENDERIZADO DE ESTADO, TABLA, PARTIDOS Y PLAYOFFS
+    // =========================================================================
+    const elEstadoApi = document.getElementById("estado-api");
+    const elEstadoApiTexto = document.getElementById("estado-api-texto");
+    const elBtnActualizar = document.getElementById("btn-actualizar");
+    const elIconoActualizar = document.getElementById("icono-actualizar");
+    const elAviso = document.getElementById("aviso-estado");
+    const elAvisoIcono = document.getElementById("aviso-icono");
+    const elAvisoTexto = document.getElementById("aviso-texto");
+    const elBtnPreview = document.getElementById("btn-modo-preview");
+    const elUltimaActualizacion = document.getElementById("ultima-actualizacion");
+
+    const elGrupoTorneo = document.getElementById("grupo-torneo");
+    const elBtnAnual = document.getElementById("btn-anual");
+    const elContenedorBuscador = document.getElementById("contenedor-buscador");
+    const elBuscador = document.getElementById("buscador");
+    const elBtnLimpiar = document.getElementById("btn-limpiar");
+
+    const navBtns = Array.from(document.querySelectorAll(".nav-btn"));
+    const subBtns = Array.from(document.querySelectorAll(".sub-btn"));
+    const elVistaPosiciones = document.getElementById("vista-posiciones");
+    const elVistaPartidos = document.getElementById("vista-partidos");
+    const elVistaPlayoffs = document.getElementById("vista-playoffs");
+
+    function actualizarBotonCarga() {
+      elBtnActualizar.disabled = estado.cargando;
+      elIconoActualizar.classList.toggle("girando", estado.cargando);
+    }
+
+    function renderizarCabeceraEstado() {
+      elUltimaActualizacion.textContent = formatearHora(estado.ultimaActualizacion);
+
+      if (estado.cargando) {
+        elEstadoApi.className = "badge badge-neutral";
+        elEstadoApiTexto.textContent = "Actualizando...";
+        return;
+      }
+
+      if (estado.errorStandings && estado.errorScoreboard) {
+        elEstadoApi.className = "badge badge-warn";
+        elEstadoApiTexto.textContent = "Modo base (sin red)";
+        elAviso.hidden = false;
+        elAviso.className = "notice error";
+        elAvisoIcono.textContent = "cloud_off";
+        elAvisoTexto.textContent = "No se pudo conectar con ESPN en este momento. Se muestra la tabla base de 30 equipos en 0 puntos.";
+        elBtnPreview.hidden = true;
+        return;
+      }
+
+      if (estado.seasonEspn && estado.seasonEspn < TEMPORADA_OBJETIVO && tieneDatosTemporadaPrevia()) {
+        elEstadoApi.className = "badge badge-warn";
+        elEstadoApiTexto.textContent = `ESPN en ${estado.seasonEspn}`;
+        elAviso.hidden = false;
+        elAviso.className = "notice warn";
+        elAvisoIcono.textContent = "info";
+
+        if (estado.mostrarTemporadaPrevia) {
+          elAvisoTexto.textContent = `Viendo datos reales de ESPN correspondientes a la temporada ${estado.seasonEspn} (prueba de conexión).`;
+          elBtnPreview.textContent = "Volver a base 2027";
+        } else {
+          elAvisoTexto.textContent = `ESPN todavía publica la temporada ${estado.seasonEspn} (el Apertura 2027 inicia el 24/01/2027). Se muestra la tabla base 2027 en 0.`;
+          elBtnPreview.textContent = `Ver datos ${estado.seasonEspn}`;
+        }
+        elBtnPreview.hidden = false;
+        return;
+      }
+
+      elEstadoApi.className = "badge badge-ok";
+      elEstadoApiTexto.textContent = "ESPN conectado";
+      if (estado.errorStandings || estado.errorScoreboard) {
+        elAviso.hidden = false;
+        elAviso.className = "notice warn";
+        elAvisoIcono.textContent = "warning";
+        elAvisoTexto.textContent = "Conexión parcial con ESPN. Algún bloque usa el respaldo local.";
+        elBtnPreview.hidden = true;
+      } else {
+        elAviso.hidden = true;
+        elBtnPreview.hidden = true;
+      }
+    }
+
+    function renderizarPosiciones() {
+      const elTitulo = document.getElementById("titulo-tabla");
+      const elIconoTabla = document.getElementById("icono-tabla");
+      const elSubtitulo = document.getElementById("subtitulo-tabla");
+      const elCuerpo = document.getElementById("cuerpo-tabla");
+      const elVacio = document.getElementById("sin-resultados-tabla");
+      const elLeyenda = document.getElementById("leyenda-tabla");
+
+      const anioLabel = estado.mostrarTemporadaPrevia && estado.seasonEspn ? estado.seasonEspn : TEMPORADA_OBJETIVO;
+      const nombresTorneo = {
+        apertura: `Apertura ${anioLabel} — Tabla Única`,
+        clausura: `Clausura ${anioLabel} — Tabla Única`,
+        anual: `Tabla Anual ${anioLabel}`
+      };
+
+      elTitulo.textContent = nombresTorneo[estado.torneo];
+      elIconoTabla.textContent = estado.torneo === "anual" ? "trophy" : "table_chart";
+
+      const filas = obtenerFilasTorneo(estado.torneo);
+      const consulta = normalizarClave(estado.filtro);
+      const visibles = consulta
+        ? filas.filter((f) => normalizarClave(f.equipo.nombre).includes(consulta))
+        : filas;
+
+      const totalPj = filas.reduce((acc, f) => acc + f.pj, 0);
+      const estadoTorneo = totalPj === 0 ? "Previa · 0 puntos" : "Datos ESPN en vivo";
+      elSubtitulo.textContent = `${visibles.length} de ${filas.length} equipos · ${estadoTorneo}`;
+
+      elCuerpo.textContent = "";
+      if (visibles.length === 0) {
+        elVacio.hidden = false;
+      } else {
+        elVacio.hidden = true;
+        const frag = document.createDocumentFragment();
+
+        for (const fila of visibles) {
+          const tr = document.createElement("tr");
+          let pillClass = "pos-pill";
+
+          if (estado.torneo === "anual") {
+            if (fila.pos === 1 && totalPj > 0) {
+              tr.classList.add("fila-campeon");
+              pillClass += " primary";
+            } else if (fila.pos === filas.length) {
+              tr.classList.add("fila-descenso");
+              pillClass += " danger";
+            }
+          } else {
+            if (fila.pos <= 16) {
+              tr.classList.add("fila-playoff");
+              pillClass += " ok";
+            }
+          }
+
+          const tdPos = document.createElement("td");
+          tdPos.className = "col-pos";
+          const pill = document.createElement("span");
+          pill.className = pillClass;
+          pill.textContent = String(fila.pos);
+          tdPos.appendChild(pill);
+
+          const tdClub = document.createElement("td");
+          tdClub.className = "col-club";
+          const clubCell = document.createElement("div");
+          clubCell.className = "club-cell";
+          clubCell.appendChild(crearNodoEscudo(fila.equipo));
+          const nombre = document.createElement("span");
+          nombre.className = "club-nombre";
+          nombre.textContent = fila.equipo.nombre;
+          clubCell.appendChild(nombre);
+          tdClub.appendChild(clubCell);
+
+          const num = (v, cls = "") => {
+            const td = document.createElement("td");
+            if (cls) td.className = cls;
+            td.textContent = String(v);
+            return td;
+          };
+
+          const dgStr = fila.dg > 0 ? `+${fila.dg}` : String(fila.dg);
+          tr.append(
+            tdPos,
+            tdClub,
+            num(fila.pj),
+            num(fila.g, "col-muted"),
+            num(fila.e, "col-muted"),
+            num(fila.p, "col-muted"),
+            num(fila.gf, "col-goles col-muted"),
+            num(fila.gc, "col-goles col-muted"),
+            num(dgStr),
+            num(fila.pts, "col-pts")
+          );
+          frag.appendChild(tr);
+        }
+
+        elCuerpo.appendChild(frag);
+      }
+
+      // Leyenda
+      elLeyenda.textContent = "";
+      const items = estado.torneo === "anual"
+        ? [
+            { cls: "primary", txt: "1.° — Campeón de Liga (30 fechas regulares, sin playoffs)" },
+            { cls: "danger", txt: `${filas.length}.° — Descenso por Tabla Anual (+ 1 descenso por promedios)` }
+          ]
+        : [
+            { cls: "ok", txt: "1.° al 16.° — Clasifican a playoffs (octavos de final a partido único)" },
+            { cls: "neutral", txt: "15 fechas en Apertura + 15 en Clausura (todos contra todos + clásico)" }
+          ];
+
+      for (const it of items) {
+        const span = document.createElement("span");
+        span.className = "legend-item";
+        if (it.cls !== "neutral") {
+          const dot = document.createElement("span");
+          dot.className = `legend-dot ${it.cls}`;
+          span.appendChild(dot);
+        }
+        const t = document.createElement("span");
+        t.textContent = it.txt;
+        span.appendChild(t);
+        elLeyenda.appendChild(span);
+      }
+    }
+
+    function renderizarPartidos() {
+      const elSub = document.getElementById("subtitulo-partidos");
+      const elLista = document.getElementById("lista-partidos");
+      const elVacio = document.getElementById("sin-partidos");
+      const elVacioTxt = document.getElementById("sin-partidos-texto");
+
+      const consulta = normalizarClave(estado.filtro);
+      const partidosVisibles = consulta
+        ? estado.partidos.filter(
+            (m) =>
+              normalizarClave(m.local.nombre).includes(consulta) ||
+              normalizarClave(m.visitante.nombre).includes(consulta)
+          )
+        : estado.partidos;
+
+      elLista.textContent = "";
+      if (partidosVisibles.length === 0) {
+        elLista.hidden = true;
+        elVacio.hidden = false;
+        elSub.textContent = estado.partidos.length === 0 ? "Sin partidos activos" : "Sin coincidencias";
+        elVacioTxt.textContent =
+          estado.partidos.length === 0
+            ? "Sin partidos activos en el feed de ESPN. El Apertura 2027 arranca el fin de semana del 24 de enero."
+            : "Ningún partido coincide con tu búsqueda.";
+      } else {
+        elLista.hidden = false;
+        elVacio.hidden = true;
+        elSub.textContent = `${partidosVisibles.length} partido${partidosVisibles.length === 1 ? "" : "s"}`;
+
+        const frag = document.createDocumentFragment();
+        for (const m of partidosVisibles) {
+          const card = document.createElement("article");
+          card.className = "match-card";
+
+          const top = document.createElement("div");
+          top.className = "match-top";
+          const fechaEl = document.createElement("span");
+          fechaEl.textContent = formatearFechaArgentina(m.fechaISO) || "Horario a confirmar";
+
+          const statusEl = document.createElement("span");
+          statusEl.className = "match-status" + (m.tipoEstado === "in" ? " live" : "");
+          if (m.tipoEstado === "in") {
+            const dot = document.createElement("span");
+            dot.className = "live-dot";
+            statusEl.appendChild(dot);
+          }
+          const statusTxt = document.createElement("span");
+          statusTxt.textContent = m.estado;
+          statusEl.appendChild(statusTxt);
+          top.append(fechaEl, statusEl);
+
+          const teams = document.createElement("div");
+          teams.className = "match-teams";
+
+          const filaEquipo = (eq, goles) => {
+            const row = document.createElement("div");
+            row.className = "match-row";
+            const club = document.createElement("div");
+            club.className = "match-club";
+            club.appendChild(crearNodoEscudo(eq, "sm"));
+            const name = document.createElement("span");
+            name.textContent = eq.nombre;
+            club.appendChild(name);
+            const score = document.createElement("span");
+            score.className = "match-score";
+            score.textContent = goles;
+            row.append(club, score);
+            return row;
+          };
+
+          teams.append(
+            filaEquipo(m.local, m.golesLocal),
+            filaEquipo(m.visitante, m.golesVisitante)
+          );
+
+          card.append(top, teams);
+
+          if (m.estadio) {
+            const note = document.createElement("div");
+            note.className = "match-note";
+            note.textContent = m.estadio;
+            card.appendChild(note);
+          }
+
+          frag.appendChild(card);
+        }
+        elLista.appendChild(frag);
+      }
+
+      // Render 15 clásicos 2027
+      const elClasicos = document.getElementById("lista-clasicos");
+      const elSinClasicos = document.getElementById("sin-clasicos");
+      const clasicosVisibles = CLASICOS_2027.filter((c) => {
+        if (!consulta) return true;
+        const eqL = EQUIPOS_POR_ID.get(c.local);
+        const eqV = EQUIPOS_POR_ID.get(c.visitante);
+        return (
+          normalizarClave(eqL?.nombre).includes(consulta) ||
+          normalizarClave(eqV?.nombre).includes(consulta) ||
+          `fecha ${c.fecha}`.includes(consulta)
+        );
+      });
+
+      elClasicos.textContent = "";
+      if (clasicosVisibles.length === 0) {
+        elClasicos.hidden = true;
+        elSinClasicos.hidden = false;
+      } else {
+        elClasicos.hidden = false;
+        elSinClasicos.hidden = true;
+        const frag = document.createDocumentFragment();
+        for (const c of clasicosVisibles) {
+          const eqL = EQUIPOS_POR_ID.get(c.local);
+          const eqV = EQUIPOS_POR_ID.get(c.visitante);
+          if (!eqL || !eqV) continue;
+
+          const item = document.createElement("div");
+          item.className = "clasico-item";
+
+          const head = document.createElement("div");
+          head.className = "clasico-head";
+          const fSpan = document.createElement("span");
+          fSpan.textContent = `Fecha ${c.fecha}`;
+          const tSpan = document.createElement("span");
+          tSpan.textContent = "Ida y vuelta";
+          head.append(fSpan, tSpan);
+
+          const duelo = document.createElement("div");
+          duelo.className = "clasico-duelo";
+
+          const ladoIzq = document.createElement("div");
+          ladoIzq.className = "clasico-lado";
+          ladoIzq.appendChild(crearNodoEscudo(eqL, "sm"));
+          const nL = document.createElement("span");
+          nL.textContent = eqL.nombre;
+          ladoIzq.appendChild(nL);
+
+          const vs = document.createElement("span");
+          vs.className = "clasico-vs";
+          vs.textContent = "vs";
+
+          const ladoDer = document.createElement("div");
+          ladoDer.className = "clasico-lado der";
+          const nV = document.createElement("span");
+          nV.textContent = eqV.nombre;
+          ladoDer.appendChild(nV);
+          ladoDer.appendChild(crearNodoEscudo(eqV, "sm"));
+
+          duelo.append(ladoIzq, vs, ladoDer);
+          item.append(head, duelo);
+
+          if (c.nota) {
+            const nota = document.createElement("div");
+            nota.className = "clasico-nota";
+            nota.textContent = c.nota;
+            item.appendChild(nota);
+          }
+
+          frag.appendChild(item);
+        }
+        elClasicos.appendChild(frag);
+      }
+    }
+
+    function renderizarPlayoffs() {
+      const torneoPlayoff = estado.torneo === "anual" ? "apertura" : estado.torneo;
+      const anioLabel = estado.mostrarTemporadaPrevia && estado.seasonEspn ? estado.seasonEspn : TEMPORADA_OBJETIVO;
+      const nombreTorneo = torneoPlayoff === "apertura" ? "Apertura" : "Clausura";
+
+      const elTitulo = document.getElementById("titulo-playoffs");
+      const elSub = document.getElementById("subtitulo-playoffs");
+      const elCuadro = document.getElementById("cuadro-playoffs");
+
+      elTitulo.textContent = `Playoffs — Octavos de Final (${nombreTorneo} ${anioLabel})`;
+      const filas = obtenerFilasTorneo(torneoPlayoff);
+      const totalPj = filas.reduce((acc, f) => acc + f.pj, 0);
+      elSub.textContent = totalPj === 0
+        ? "Provisorio (tabla en 0) · Se ordena del 1.° al 16.°"
+        : "Cruces armados según las posiciones actuales";
+
+      const llaves = [
+        {
+          titulo: "Llave A",
+          cruces: [[1, 16], [8, 9], [4, 13], [5, 12]]
+        },
+        {
+          titulo: "Llave B",
+          cruces: [[2, 15], [7, 10], [3, 14], [6, 11]]
+        }
+      ];
+
+      elCuadro.textContent = "";
+      const frag = document.createDocumentFragment();
+
+      for (const llave of llaves) {
+        const side = document.createElement("div");
+        side.className = "bracket-side";
+
+        const label = document.createElement("div");
+        label.className = "bracket-label";
+        label.textContent = llave.titulo;
+        side.appendChild(label);
+
+        for (const [sLocal, sVis] of llave.cruces) {
+          const fLocal = filas[sLocal - 1];
+          const fVis = filas[sVis - 1];
+
+          const card = document.createElement("div");
+          card.className = "tie-card";
+
+          const construirFila = (fila, seed, esLocal) => {
+            const row = document.createElement("div");
+            row.className = "tie-row";
+            const left = document.createElement("div");
+            left.className = "tie-club";
+
+            const seedEl = document.createElement("span");
+            seedEl.className = "seed-pill";
+            seedEl.textContent = `${seed}°`;
+            left.appendChild(seedEl);
+
+            if (fila) {
+              left.appendChild(crearNodoEscudo(fila.equipo, "sm"));
+              const name = document.createElement("span");
+              name.className = "tie-club-name";
+              name.textContent = fila.equipo.nombre;
+              left.appendChild(name);
+            } else {
+              const name = document.createElement("span");
+              name.className = "tie-club-name";
+              name.textContent = `Puesto ${seed}°`;
+              left.appendChild(name);
+            }
+
+            const tag = document.createElement("span");
+            tag.className = "tie-tag";
+            tag.textContent = esLocal ? "Local" : "Vis.";
+
+            row.append(left, tag);
+            return row;
+          };
+
+          card.append(construirFila(fLocal, sLocal, true), construirFila(fVis, sVis, false));
+          side.appendChild(card);
+        }
+
+        frag.appendChild(side);
+      }
+
+      elCuadro.appendChild(frag);
+    }
+
+    function renderizarTodo() {
+      renderizarCabeceraEstado();
+
+      elBtnLimpiar.hidden = estado.filtro.trim().length === 0;
+
+      // Mostrar/ocultar vistas
+      elVistaPosiciones.hidden = estado.seccion !== "posiciones";
+      elVistaPartidos.hidden = estado.seccion !== "partidos";
+      elVistaPlayoffs.hidden = estado.seccion !== "playoffs";
+
+      // Controles contextuales
+      elGrupoTorneo.hidden = estado.seccion === "partidos";
+      elBtnAnual.hidden = estado.seccion === "playoffs";
+      if (estado.seccion === "playoffs" && estado.torneo === "anual") {
+        estado.torneo = "apertura";
+      }
+
+      elContenedorBuscador.hidden = estado.seccion === "playoffs";
+
+      navBtns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.seccion === estado.seccion)));
+      subBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.torneo === estado.torneo)));
+
+      if (estado.seccion === "posiciones") renderizarPosiciones();
+      else if (estado.seccion === "partidos") renderizarPartidos();
+      else renderizarPlayoffs();
+    }
+
+    // Eventos UI
+    navBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        estado.seccion = btn.dataset.seccion;
+        renderizarTodo();
+      });
+    });
+
+    subBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        estado.torneo = btn.dataset.torneo;
+        renderizarTodo();
+      });
+    });
+
+    elBuscador.addEventListener("input", () => {
+      estado.filtro = elBuscador.value;
+      renderizarTodo();
+    });
+
+    elBtnLimpiar.addEventListener("click", () => {
+      estado.filtro = "";
+      elBuscador.value = "";
+      renderizarTodo();
+      elBuscador.focus();
+    });
+
+    elBtnActualizar.addEventListener("click", () => sincronizarEspn(true));
+
+    elBtnPreview.addEventListener("click", () => {
+      estado.mostrarTemporadaPrevia = !estado.mostrarTemporadaPrevia;
+      renderizarTodo();
+    });
+
+    // =========================================================================
+    // 9. TEMA CLARO / OSCURO
+    // =========================================================================
+    const elBtnTema = document.getElementById("btn-tema");
+    const elIconoTema = document.getElementById("icono-tema");
+    const CLAVE_TEMA = "tablas-afa-2027-tema";
+
+    function aplicarTema(tema) {
+      document.documentElement.setAttribute("data-theme", tema);
+      elIconoTema.textContent = tema === "dark" ? "light_mode" : "dark_mode";
+    }
+
+    let temaGuardado = null;
+    try {
+      temaGuardado = localStorage.getItem(CLAVE_TEMA);
+    } catch {
+      temaGuardado = null;
+    }
+
+    const temaInicial =
+      temaGuardado ||
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    aplicarTema(temaInicial);
+
+    elBtnTema.addEventListener("click", () => {
+      const actual = document.documentElement.getAttribute("data-theme");
+      const siguiente = actual === "dark" ? "light" : "dark";
+      aplicarTema(siguiente);
+      try {
+        localStorage.setItem(CLAVE_TEMA, siguiente);
+      } catch {
+        // Ignora bloqueo de almacenamiento
+      }
+    });
+
+    // Inicio inmediato + fetch a ESPN
+    document.getElementById("ruta-escudos-info").textContent = `${baseEscudosSegura}*${EXTENSION_ESCUDOS}`;
+    actualizarContadorEscudos();
+    renderizarTodo();
+    sincronizarEspn(false);
+  </script>
+</body>
+</html>
